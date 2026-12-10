@@ -1,0 +1,25 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateStudentInput {
+  age: Int!
+  email: String!
+  name: String!
+}
+
+type Mutation {
+  createStudent(input: CreateStudentInput!): Student!
+}
+
+type Query {
+  student(id: ID!): Student
+  students: [Student!]!
+}
+
+type Student {
+  age: Int!
+  email: String!
+  id: ID!
+  name: String!
+}
