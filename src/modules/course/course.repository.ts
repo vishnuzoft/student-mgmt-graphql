@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Kysely } from 'kysely';
-import { DATABASE_CONNECTION } from '../database/database.provider';
-import { Database } from '../database/database.types';
+import { DATABASE_CONNECTION } from '../../database/database.provider';
+import { Database } from '../../database/database.types';
 import { CreateCourseInput } from './dto/create-course.input';
 
 @Injectable()

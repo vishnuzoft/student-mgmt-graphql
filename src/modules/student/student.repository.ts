@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Kysely } from 'kysely';
-import { DATABASE_CONNECTION } from '../database/database.provider';
-import { Database } from '../database/database.types';
+import { DATABASE_CONNECTION } from '../../database/database.provider';
+import { Database } from '../../database/database.types';
 import { CreateStudentInput } from './dto/create-student.input';
 
 @Injectable()
@@ -27,15 +27,19 @@ export class StudentRepository {
     }
 
     async create(data: CreateStudentInput) {
-        const db = await this.db
+
+        const query = this.db
             .insertInto('students')
             .values({
                 name: data.name,
                 email: data.email,
                 age: data.age,
             })
-            .returningAll()
-            .executeTakeFirstOrThrow();
-        return db;
+            .returningAll();
+
+
+        const result = await query.executeTakeFirstOrThrow();
+
+        return result;
     }
 }

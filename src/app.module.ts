@@ -6,9 +6,9 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { CourseModule } from './course/course.module';
+import { CourseModule } from './modules/course/course.module';
 import { DatabaseModule } from './database/database.module';
-import { StudentModule } from './student/student.module';
+import { StudentModule } from './modules/student/student.module';
 
 @Module({
   imports: [
