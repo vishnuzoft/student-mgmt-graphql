@@ -6,6 +6,7 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { CourseModule } from './course/course.module';
 import { DatabaseModule } from './database/database.module';
 import { StudentModule } from './student/student.module';
 
@@ -14,6 +15,7 @@ import { StudentModule } from './student/student.module';
     ConfigModule.forRoot({ isGlobal: true }),
     DatabaseModule,
     StudentModule,
+    CourseModule,
     
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,

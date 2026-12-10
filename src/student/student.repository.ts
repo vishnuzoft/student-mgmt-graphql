@@ -27,7 +27,7 @@ export class StudentRepository {
     }
 
     async create(data: CreateStudentInput) {
-        return await this.db
+        const db = await this.db
             .insertInto('students')
             .values({
                 name: data.name,
@@ -36,5 +36,6 @@ export class StudentRepository {
             })
             .returningAll()
             .executeTakeFirstOrThrow();
+        return db;
     }
 }

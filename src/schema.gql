@@ -2,24 +2,52 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type Course {
+  fee: Float!
+  id: ID!
+  name: String!
+}
+
+input CreateCourseInput {
+  fee: Float!
+  name: String!
+}
+
 input CreateStudentInput {
   age: Int!
   email: String!
   name: String!
 }
 
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
 type Mutation {
+  createCourse(input: CreateCourseInput!): Course!
   createStudent(input: CreateStudentInput!): Student!
 }
 
 type Query {
+  course(id: ID!): Course
+  courses: [Course!]!
   student(id: ID!): Student
   students: [Student!]!
 }
 
 type Student {
   age: Int!
+  courses: [StudentCourse!]
   email: String!
   id: ID!
   name: String!
+}
+
+type StudentCourse {
+  enrolled_at: DateTime!
+  fee: Float!
+  id: ID!
+  name: String!
+  status: String!
 }
